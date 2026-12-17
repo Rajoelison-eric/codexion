@@ -1,15 +1,14 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_utils.c                                    :+:      :+:    :+:   */
+/*   parsing_valid_and_set.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: erirajoe <erirajoe@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:44:18 by erirajoe          #+#    #+#             */
-/*   Updated: 2026/12/14 15:44:19 by erirajoe         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:10:03 by erirajoe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "codexion.h"
 
@@ -21,42 +20,42 @@ int	print_usage(char *prog)
 	return (1);
 }
 
-char	*id_args(int i)
+char	*id_args(int j)
 {
-	if (i == 0)
+	if (j == 0)
 		return ("Number_of_coder");
-	if (i == 1)
+	if (j == 1)
 		return ("time_to_burnout");
-	if (i == 2)
+	if (j == 2)
 		return ("time_to_compile");
-	if (i == 3)
+	if (j == 3)
 		return ("time_to_debug");
-	if (i == 4)
+	if (j == 4)
 		return ("time_to_refactor");
-	if (i == 5)
+	if (j == 5)
 		return ("number_of_compilation");
 	return ("cooldown");
 }
 
-int	parse_num(char *s)
+int	parse_num(char *valu)
 {
-	long	n;
+	long	nbr;
 	int		i;
 
 	i = 0;
-	if (!s || s[0] == '\0')
+	if (!valu || valu[0] == '\0')
 		return (0);
-	if (s[i] == '+')
+	if (valu[i] == '+')
 		i++;
-	if (s[i] == '\0')
+	if (valu[i] == '\0')
 		return (0);
-	n = 0;
-	while (s[i])
+	nbr = 0;
+	while (valu[i])
 	{
-		if (s[i] < '0' || s[i] > '9')
+		if (valu[i] < '0' || valu[i] > '9')
 			return (0);
-		n = n * 10 + (s[i] - '0');
-		if (n > INT_MAX)
+		nbr = nbr * 10 + (valu[i] - '0');
+		if (nbr > INT_MAX)
 			return (0);
 		i++;
 	}

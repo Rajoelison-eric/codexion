@@ -6,10 +6,9 @@
 /*   By: erirajoe <erirajoe@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:43:38 by erirajoe          #+#    #+#             */
-/*   Updated: 2026/12/14 15:43:39 by erirajoe         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:09:53 by erirajoe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "codexion.h"
 
@@ -60,7 +59,7 @@ static int	init_coders(t_data *data)
 		data->coders[i].id = i + 1;
 		data->coders[i].left = &data->dongles[(i + n - 1) % n];
 		data->coders[i].right = &data->dongles[i];
-		data->coders[i].last_compile_start = data->start_time;
+		data->coders[i].last_compile_start = data->start_times;
 		data->coders[i].compiling = 0;
 		data->coders[i].first = 0;
 		data->coders[i].nb_compiles = 0;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: safidyan <safidyan@student.42antananari    +#+  +:+       +#+        */
+/*   By: erirajoe <erirajoe@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/22 09:50:18 by safidyan          #+#    #+#             */
-/*   Updated: 2026/12/07 10:11:34 by safidyan         ###   ########.fr       */
+/*   Created: 2026/12/17 11:56:12 by erirajoe          #+#    #+#             */
+/*   Updated: 2026/12/17 14:12:20 by erirajoe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ typedef struct s_coder
 struct					s_data
 {
 	t_config			cfg;
-	long				start_time;
+	long				start_times;
 	int					stop;
 	int					started;
 	int					entered;
@@ -88,8 +88,8 @@ struct					s_data
 };
 int						parse_args(int argc, char **argv, t_config *cfg);
 int						parse_num(char *s);
-long					get_time_ms(void);
-void					sleep_ms(t_data *data, long ms);
+long					current_time_ms(void);
+void					wait_ms(t_data *data, long ms);
 void					cleanup(t_data *data);
 int						init_data(t_data *data, t_config *cfg);
 void					log_state(t_coder *coder, char *msg);

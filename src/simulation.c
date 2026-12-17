@@ -6,23 +6,22 @@
 /*   By: erirajoe <erirajoe@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:44:47 by erirajoe          #+#    #+#             */
-/*   Updated: 2026/12/14 15:44:48 by erirajoe         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:09:49 by erirajoe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "codexion.h"
 
 static void	set_start_time(t_data *data)
 {
-	int	i;
+	int	a;
 
-	data->start_time = get_time_ms();
-	i = 0;
-	while (i < data->cfg.nb_coders)
+	data->start_times = current_time_ms();
+	a = 0;
+	while (a < data->cfg.nb_coders)
 	{
-		data->coders[i].last_compile_start = data->start_time;
-		i++;
+		data->coders[a].last_compile_start = data->start_times;
+		a++;
 	}
 }
 
@@ -41,12 +40,12 @@ static int	create_thread(t_data *data)
 	return (i);
 }
 
-static void	join_threads(t_data *data, int count)
+static void	join_threads(t_data *data, int count_created)
 {
 	int	i;
 
 	i = 0;
-	while (i < count)
+	while (i < count_created)
 	{
 		pthread_join(data->coders[i].thread, NULL);
 		i++;

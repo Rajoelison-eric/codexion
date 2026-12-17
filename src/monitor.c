@@ -6,27 +6,26 @@
 /*   By: erirajoe <erirajoe@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:44:01 by erirajoe          #+#    #+#             */
-/*   Updated: 2026/12/14 15:44:02 by erirajoe         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:59:42 by erirajoe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "codexion.h"
 
-static int	check_burnout(t_data *data)
+static int	view_burnout(t_data *data)
 {
 	int		i;
-	long	now;
+	long	time_now;
 	int		burned;
 
 	i = 0;
 	burned = 0;
-	now = get_time_ms();
+	time_now = current_time_ms();
 	pthread_mutex_lock(&data->state_mutex);
 	while (i < data->cfg.nb_coders && !burned)
 	{
 		if ((data->coders[i].nb_compiles < data->cfg.nb_compiles_required)
-			&& (now
+			&& (time_now
 				- data->coders[i].last_compile_start
 				>= data->cfg.time_to_burnout))
 			burned = data->coders[i].id;
@@ -62,7 +61,7 @@ void	*monitor_routine(void *arg)
 	data = (t_data *)arg;
 	while (!is_stopped(data))
 	{
-		burned = check_burnout(data);
+		burned = view_burnout(data);
 		if (burned != 0)
 		{
 			log_burnout(&data->coders[burned - 1]);

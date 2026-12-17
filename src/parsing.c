@@ -6,10 +6,9 @@
 /*   By: erirajoe <erirajoe@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:44:27 by erirajoe          #+#    #+#             */
-/*   Updated: 2026/12/14 15:44:28 by erirajoe         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:33:24 by erirajoe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "codexion.h"
 
@@ -17,6 +16,8 @@ static int	set_scheduler(char *s, t_config *cfg)
 {
 	if (strcmp(s, "fifo") == 0)
 		cfg->use_edf = 0;
+	else if (strcmp(s, "lifo") == 0)
+		cfg->use_edf = 2;
 	else if (strcmp(s, "edf") == 0)
 		cfg->use_edf = 1;
 	else
@@ -24,18 +25,18 @@ static int	set_scheduler(char *s, t_config *cfg)
 	return (0);
 }
 
-static void	fill_config(long *v, t_config *cfg)
+static void	fill_config(long *valu, t_config *cfg)
 {
-	cfg->nb_coders = (int)v[0];
-	cfg->time_to_burnout = v[1];
-	cfg->time_to_compile = v[2];
-	cfg->time_to_debug = v[3];
-	cfg->time_to_refactor = v[4];
-	cfg->nb_compiles_required = (int)v[5];
-	cfg->dongle_cooldown = v[6];
+	cfg->nb_coders = (int)valu[0];
+	cfg->time_to_burnout = valu[1];
+	cfg->time_to_compile = valu[2];
+	cfg->time_to_debug = valu[3];
+	cfg->time_to_refactor = valu[4];
+	cfg->nb_compiles_required = (int)valu[5];
+	cfg->dongle_cooldown = valu[6];
 }
 
-static int	print_error(char *msg)
+static int	raise_error(char *msg)
 {
 	fprintf(stderr, "Error: %s\n", msg);
 	return (1);
@@ -59,13 +60,13 @@ int	parse_args(int argc, char **argv, t_config *cfg)
 		i++;
 	}
 	if (v[0] < 1 || v[1] < 1 || v[2] < 1)
-		return (print_error("coders, "
+		return (raise_error("coders, "
 				"time_to_burnout and time _to_compile "
 				"must be greater than 0."));
 	if (set_scheduler(argv[8], cfg))
-		return (print_error("must be 'fifo' or 'edf'"));
+		return (raise_error("must be 'fifo' or 'edf'"));
 	if (v[5] < 1)
-		return (print_error("Required compilations must be greater than 0."));
+		return (raise_error("Required compilations must be greater than 0."));
 	fill_config(v, cfg);
 	return (0);
 }
